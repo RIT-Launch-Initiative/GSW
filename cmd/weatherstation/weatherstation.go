@@ -86,64 +86,64 @@ func interval(client *http.Client, conn net.Conn){
 
      // Indoor
 	if f, err = strconv.ParseFloat(ws.Sensor[0].List[0][1], 32); err != nil {
-		log.Fatalf("TEMP_INDOOR: %w", err)
+		log.Fatalf("TEMP_INDOOR: %v", err)
 	}
 	m.TempIndoor = float32(f)
 
 	if u, err = strconv.ParseUint(ws.Sensor[0].List[1][1], 10, 8); err != nil {
-		log.Fatalf("HUMIDITY_INDOOR: %w", err)
+		log.Fatalf("HUMIDITY_INDOOR: %v", err)
 	}
 	m.HumidityIndoor = uint8(u)
 
 	// Outdoor
 	if f, err = strconv.ParseFloat(ws.Sensor[1].List[0][1], 32); err != nil {
-		log.Fatalf("TEMP_OUTDOOR: %w", err)
+		log.Fatalf("TEMP_OUTDOOR: %v", err)
 	}
 	m.TempOutdoor = float32(f)
 
 	if u, err = strconv.ParseUint(ws.Sensor[1].List[1][1], 10, 8); err != nil {
-		log.Fatalf("HUMIDITY_OUTDOOR: %w", err)
+		log.Fatalf("HUMIDITY_OUTDOOR: %v", err)
 	}
 	m.HumidityOutdoor = uint8(u)
 
 	// Wind
 	if f, err = strconv.ParseFloat(ws.Sensor[2].List[0][1], 32); err != nil {
-		log.Fatalf("WIND_GUST_MAX_DAILY: %w", err)
+		log.Fatalf("WIND_GUST_MAX_DAILY: %v", err)
 	}
 	m.WindGustMaxDaily = float32(f)
 
 	if f, err = strconv.ParseFloat(ws.Sensor[2].List[1][1], 32); err != nil {
-		log.Fatalf("WIND_SPEED: %w", err)
+		log.Fatalf("WIND_SPEED: %v", err)
 	}
 	m.WindSpeed = float32(f)
 
 	if f, err = strconv.ParseFloat(ws.Sensor[2].List[2][1], 32); err != nil {
-		log.Fatalf("WIND_GUST: %w", err)
+		log.Fatalf("WIND_GUST: %v", err)
 	}
 	m.WindGust = float32(f)
 
 	if u, err = strconv.ParseUint(ws.Sensor[2].List[3][1], 10, 16); err != nil {
-		log.Fatalf("WIND_DIRECTION: %w", err)
+		log.Fatalf("WIND_DIRECTION: %v", err)
 	}
 	m.WindDirection = uint16(u)
 
 	if f, err = strconv.ParseFloat(ws.Sensor[2].List[4][1], 32); err != nil {
-		log.Fatalf("WIND_SPEED_AVG_2MIN: %w", err)
+		log.Fatalf("WIND_SPEED_AVG_2MIN: %v", err)
 	}
 	m.WindSpeedAvg2Min = float32(f)
 
 	if u, err = strconv.ParseUint(ws.Sensor[2].List[5][1], 10, 16); err != nil {
-		log.Fatalf("WIND_DIRECTION_AVG_2MIN: %w", err)
+		log.Fatalf("WIND_DIRECTION_AVG_2MIN: %v", err)
 	}
 	m.WindDirectionAvg2Min = uint16(u)
 
 	if f, err = strconv.ParseFloat(ws.Sensor[2].List[6][1], 32); err != nil {
-		log.Fatalf("WIND_SPEED_AVG_10MIN: %w", err)
+		log.Fatalf("WIND_SPEED_AVG_10MIN: %v", err)
 	}
 	m.WindSpeedAvg10Min = float32(f)
 
 	if u, err = strconv.ParseUint(ws.Sensor[2].List[7][1], 10, 16); err != nil {
-		log.Fatalf("WIND_DIRECTION_AVG_10MIN: %w", err)
+		log.Fatalf("WIND_DIRECTION_AVG_10MIN: %v", err)
 	}
 	m.WindDirectionAvg10Min = uint16(u)
 
