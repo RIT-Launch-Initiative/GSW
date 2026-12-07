@@ -1,22 +1,20 @@
 package main
 
 import (
- "fmt"
- "net/http"
- "net"
- "log"
- "io"
- "encoding/json"
- "encoding/binary"
- "bytes"
- "strconv"
- "context"
- "time"
- "os/signal"
- "syscall"
+	"bytes"
+	"context"
+	"encoding/binary"
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"net"
+	"net/http"
+	"os/signal"
+	"strconv"
+	"syscall"
+	"time"
 )
-
-
 
 type WeatherStation struct {
 	Sensor  []SensorGroup `json:"Sensor"`
@@ -43,48 +41,45 @@ type WSMeasurements struct {
 	HumidityOutdoor uint8   // HUMIDITY_OUTDOOR (%)
 
 	// Wind
-	WindGustMaxDaily     float32 // WIND_GUST_MAX_DAILY (mph)
-	WindSpeed            float32 // WIND_SPEED (mph)
-	WindGust             float32 // WIND_GUST (mph)
-	WindDirection        uint16  // WIND_DIRECTION (°)
-	WindSpeedAvg2Min     float32 // WIND_SPEED_AVG_2MIN (mph)
-	WindDirectionAvg2Min uint16  // WIND_DIRECTION_AVG_2MIN (°)
-	WindSpeedAvg10Min    float32 // WIND_SPEED_AVG_10MIN (mph)
-	WindDirectionAvg10Min uint16 // WIND_DIRECTION_AVG_10MIN (°)
+	WindGustMaxDaily      float32 // WIND_GUST_MAX_DAILY (mph)
+	WindSpeed             float32 // WIND_SPEED (mph)
+	WindGust              float32 // WIND_GUST (mph)
+	WindDirection         uint16  // WIND_DIRECTION (°)
+	WindSpeedAvg2Min      float32 // WIND_SPEED_AVG_2MIN (mph)
+	WindDirectionAvg2Min  uint16  // WIND_DIRECTION_AVG_2MIN (°)
+	WindSpeedAvg10Min     float32 // WIND_SPEED_AVG_10MIN (mph)
+	WindDirectionAvg10Min uint16  // WIND_DIRECTION_AVG_10MIN (°)
 }
 
-
-func startup() (*http.Client,net.Conn) {
-    conn, err := net.Dial("udp", "127.0.0.1:20326")
-	    if err != nil {
-	    	log.Fatalln(err)
-	    }
-    return &http.Client{},conn
+func startup() (*http.Client, net.Conn) {
+	conn, err := net.Dial("udp", "127.0.0.1:20326")
+	if err != nil {
+		log.Fatalln(err)
+	}
+	return &http.Client{}, conn
 }
 
+func interval(client *http.Client, conn net.Conn) {
+	resp, err := client.Get("http://192.168.5.1/client?command=record")
+	if err != nil {
+		log.Fatalln(err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	fmt.Println(string(body))
+	var ws WeatherStation
+	err = json.Unmarshal(body, &ws)
+	if err != nil {
+		log.Fatalf("Error parsing JSON: %v", err)
+	}
+	var m WSMeasurements
+	var f float64
+	var u uint64
 
-
-func interval(client *http.Client, conn net.Conn){
-    resp, err := client.Get("http://192.168.5.1/client?command=record")
-    if err != nil {
-        log.Fatalln(err)
-    }
-    defer resp.Body.Close()
-    body, err := io.ReadAll(resp.Body)
-    if err != nil {
-        log.Fatalln(err)
-    }
-    fmt.Println(string(body))
-    var ws WeatherStation
-    err = json.Unmarshal(body, &ws)
-    if err != nil {
-        log.Fatalf("Error parsing JSON: %v", err)
-    }
-    var m WSMeasurements
-    var f float64
-    var u uint64
-
-     // Indoor
+	// Indoor
 	if f, err = strconv.ParseFloat(ws.Sensor[0].List[0][1], 32); err != nil {
 		log.Fatalf("TEMP_INDOOR: %v", err)
 	}
@@ -147,23 +142,21 @@ func interval(client *http.Client, conn net.Conn){
 	}
 	m.WindDirectionAvg10Min = uint16(u)
 
-    fmt.Println(m)
-    buf := new(bytes.Buffer)
-    err = binary.Write(buf, binary.LittleEndian, m)
-    if err != nil {
-         log.Fatalln(err)
-    }
-    fmt.Printf("%v\n", buf.Bytes())
-    if _, err = conn.Write(buf.Bytes()); err != nil {
-	    log.Fatalln(err)
-    }
+	fmt.Println(m)
+	buf := new(bytes.Buffer)
+	err = binary.Write(buf, binary.LittleEndian, m)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	fmt.Printf("%v\n", buf.Bytes())
+	if _, err = conn.Write(buf.Bytes()); err != nil {
+		log.Fatalln(err)
+	}
 }
 
-
 func main() {
-    client,conn := startup()
-    defer conn.Close()
-
+	client, conn := startup()
+	defer conn.Close()
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
@@ -171,7 +164,7 @@ func main() {
 	ticker := time.NewTicker(15 * time.Second)
 	defer ticker.Stop()
 
-    interval(client, conn)
+	interval(client, conn)
 	for {
 		select {
 		case <-ticker.C:
