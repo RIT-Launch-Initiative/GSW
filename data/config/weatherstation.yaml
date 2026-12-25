@@ -1,0 +1,85 @@
+name: weather_station
+
+measurements:
+    TEMP_INDOOR:
+      name: TEMP_INDOOR
+      size: 4
+      type: float
+      endianness: little
+    HUMIDITY_INDOOR:
+      name: HUMIDITY_INDOOR
+      size: 1
+      type: int
+      endianness: little
+      unsigned: true
+    TEMP_OUTDOOR:
+      name: TEMP_OUTDOOR
+      size: 4
+      type: float
+      endianness: little
+    HUMIDITY_OUTDOOR:
+      name: HUMIDITY_OUTDOOR
+      size: 1
+      type: int
+      endianness: little
+      unsigned: true
+    WIND_GUST_MAX_DAILY:
+      name: WIND_GUST_MAX_DAILY
+      size: 4
+      type: float
+      endianness: little
+    WIND_SPEED:
+      name: WIND_SPEED
+      size: 4
+      type: float
+      endianness: little
+    WIND_GUST:
+      name: WIND_GUST
+      size: 4
+      type: float
+      endianness: little
+    WIND_DIRECTION:
+      name: WIND_DIRECTION
+      size: 2
+      type: int
+      endianness: little
+      unsigned: true
+    WIND_SPEED_AVG_2MIN:
+      name: WIND_SPEED_AVG_2MIN
+      size: 4
+      type: float
+      endianness: little
+    WIND_DIRECTION_AVG_2MIN:
+      name: WIND_DIRECTION_AVG_2MIN
+      size: 2
+      type: int
+      endianness: little
+      unsigned: true
+    WIND_SPEED_AVG_10MIN:
+      name: WIND_SPEED_AVG_10MIN
+      size: 4
+      type: float
+      endianness: little
+    WIND_DIRECTION_AVG_10MIN:
+      name: WIND_DIRECTION_AVG_10MIN
+      size: 2
+      type: int
+      endianness: little
+      unsigned: true
+
+telemetry_packets:
+  - name: WeatherStation
+    port: 20326
+    measurements:
+      - TEMP_INDOOR
+      - HUMIDITY_INDOOR
+      - TEMP_OUTDOOR
+      - HUMIDITY_OUTDOOR
+      - WIND_GUST_MAX_DAILY
+      - WIND_SPEED
+      - WIND_GUST
+      - WIND_DIRECTION
+      - WIND_SPEED_AVG_2MIN
+      - WIND_DIRECTION_AVG_2MIN
+      - WIND_SPEED_AVG_10MIN
+      - WIND_DIRECTION_AVG_10MIN
